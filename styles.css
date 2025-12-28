@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #050505;
+    --text-color: #e0e0e0;
+    --accent-color: #7d4fdb;
+    /* Cyber purple */
+    --accent-glow: #7d4fdb80;
+    --glass-bg: rgba(20, 20, 25, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --sidebar-width: 350px;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(125, 79, 219, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.1) 0%, transparent 40%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* Botón Menú Hamburguesa */
+.menu-btn {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2000;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.menu-btn:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-glow);
+    transform: scale(1.1);
+}
+
+.menu-btn.rotate {
+    transform: rotate(90deg) scale(1.1);
+    background: rgba(125, 79, 219, 0.2);
+}
+
+/* Menú Lateral Glassmorphism */
+.side-menu {
+    height: 100vh;
+    width: 0;
+    position: fixed;
+    z-index: 1500;
+    top: 0;
+    left: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid var(--glass-border);
+    overflow-x: hidden;
+    transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    padding-top: 100px;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu a {
+    padding: 20px 30px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #a0a0a0;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.side-menu a i {
+    margin-right: 20px;
+    width: 24px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.side-menu a:hover {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(125, 79, 219, 0.1) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.side-menu a:hover i {
+    color: var(--accent-color);
+    transform: scale(1.2);
+}
+
+.side-menu .close-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 30px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    color: #fff;
+    opacity: 0.7;
+}
+
+.side-menu .close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+    border: none;
+}
+
+/* Contenido Principal Full Width */
+.content {
+    margin-left: 0;
+    padding: 80px 20px;
+    /* Reducido padding lateral */
+    max-width: 1600px;
+    /* Mucho más amplio, casi todo el monitor */
+    width: 95%;
+    /* Ocupa el 95% del ancho disponible */
+    margin: 0 auto;
+    transition: margin-left 0.5s, opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    box-sizing: border-box;
+}
+
+.content.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    display: inline-block;
+}
+
+.content h1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-glow);
+    border-radius: 2px;
+}
+
+.content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* Bloque de Código Estilo Terminal */
+.content pre {
+    background: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    white-space: pre-wrap;
+    overflow-x: auto;
+    word-wrap: break-word;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d4d4d4;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de barra superior de terminal */
+.content pre::before {
+    content: 'SYSTEM OUTPUT // PROTOCOL 4';
+    display: block;
+    margin-bottom: 20px;
+    font-size: 10px;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.content pre strong {
+    color: var(--accent-color);
+}
+
+/* Responsive */
+@media screen and (max-height: 450px) {
+    .side-menu {
+        padding-top: 15px;
+    }
+
+    .side-menu a {
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .content {
+        padding: 70px 15px;
+        /* Menos padding en móviles para ganar espacio */
+        width: 100%;
+    }
+
+    .content h1 {
+        font-size: 1.6rem;
+        word-wrap: break-word;
+        /* Evitar desborde en títulos largos */
+    }
+
+    .menu-btn {
+        top: 15px;
+        left: 15px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .side-menu {
+        width: 0;
+        /* JS lo cambiará a 100% o 300px */
+        max-width: 85%;
+        /* No tapar todo si no se quiere, o 100% */
+    }
+
+    /* Optimización de texto en bloques de código para móviles */
+    .content pre {
+        padding: 15px;
+        font-size: 12px;
+        /* Fuente un poco más pequeña para ver más info */
+        white-space: pre-wrap;
+        /* Asegurar wrap en móvil */
+    }
+}
